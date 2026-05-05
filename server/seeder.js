@@ -4,7 +4,8 @@ const Event = require('./models/Event');
 const User = require('./models/User');
 const Booking = require('./models/Booking');
 
-dotenv.config();
+const path = require('path');
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const events = [
   // Technology

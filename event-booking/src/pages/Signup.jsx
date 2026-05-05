@@ -11,7 +11,7 @@ const Signup = () => {
     password: '',
     confirmPassword: ''
   });
-  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const { signup } = useAuth();
   const navigate = useNavigate();
 
@@ -24,16 +24,23 @@ const Signup = () => {
       return;
     }
 
-    const result = await signup({
-      fullName: formData.fullName,
-      email: formData.email,
-      password: formData.password
-    });
+    setLoading(true);
+    try {
+      const result = await signup({
+        fullName: formData.fullName,
+        email: formData.email,
+        password: formData.password
+      });
 
-    if (result.success) {
-      navigate('/login');
-    } else {
-      setError(result.message);
+      if (result.success) {
+        navigate('/login');
+      } else {
+        setError(result.message);
+      }
+    } catch (err) {
+      setError('An unexpected error occurred. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -152,9 +159,13 @@ const Signup = () => {
               </div>
             </div>
 
-            <button type="submit" className="btn-primary w-full py-4 flex items-center justify-center gap-2 group mt-4">
-              Create Account
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <button 
+              type="submit" 
+              disabled={loading}
+              className={`btn-primary w-full py-4 flex items-center justify-center gap-2 group mt-4 ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+            >
+              {loading ? 'Creating Account...' : 'Create Account'}
+              {!loading && <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
             </button>
           </form>
 
