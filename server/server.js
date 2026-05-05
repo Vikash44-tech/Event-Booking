@@ -14,6 +14,12 @@ const app = express();
 // Body parser
 app.use(express.json());
 
+// Request Logger
+app.use((req, res, next) => {
+  console.log(`${req.method} request to: ${req.url}`);
+  next();
+});
+
 // Enable CORS
 app.use(cors({
   origin: '*',
